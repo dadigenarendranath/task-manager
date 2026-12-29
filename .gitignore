@@ -1,0 +1,9 @@
+venv/
+.env*
+!.env.example
+.mysql/
+__pycache__/
+.*_cache/
+.DS_Store
+node_modules/
+*.log
