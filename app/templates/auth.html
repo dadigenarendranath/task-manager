@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daymark · Account</title><link rel="stylesheet" href="/static/style.css"><script defer src="/static/ui.js"></script></head>
+<body><main class="entry"><div class="landscape"><div class="brand"><b>✓</b> Daymark</div><h2>Make room for<br>what matters.</h2></div><form method="post" class="panel stack">
+<div class="brand mobile"><b>✓</b> Daymark</div>
+<h1>{{'Create your account' if register else 'Welcome back'}}</h1><p>{{"Start planning your day with Daymark." if register else "Sign in to your Daymark workspace."}}</p>
+{% if error %}<div role="alert">{{error}}</div>{% endif %}
+<input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+{% if register %}<input type="hidden" name="zone"><label>Display name<input name="name" maxlength="80" required></label>{% endif %}
+<label>Email<input type="email" name="email" autocomplete="email" required></label>
+<label>Password<input type="password" name="password" maxlength="128" required></label>
+{% if register %}<small>10–128 characters with a letter and a number</small><label>Confirm password<input type="password" name="confirm" required></label>{% else %}<label><input type="checkbox" name="remember"> Remember me</label>{% endif %}
+<label><input type="checkbox" id="show"> Show passwords</label>
+<button class="primary">{{'Create account' if register else 'Sign in'}}</button>
+<a href="{{'/login' if register else '/register'}}">{{'Already registered? Sign in' if register else 'Create an account'}}</a>
+</form></main></body></html>
