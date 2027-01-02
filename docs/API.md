@@ -54,3 +54,7 @@ List filters are q, status, priority, category_id, tag, from, to, overdue=1, vie
 Successful reads and edits return 200. Creates return 201. Deletes return 204 except bulk. Errors use an error property, for example `{"error":"Invalid date."}`. Expect 400 for validation or CSRF, 401 for missing authentication, 404 for inaccessible IDs, 409 for duplicate labels, 415 for non-JSON input and 500 for unexpected failures.
 
 Whitespace-only q values act like an empty search. Leading and trailing spaces are ignored. For view=today with sort=deadline, open tasks come before completed tasks, with earlier deadlines first in each group.
+
+## Workspace appearance
+
+The authenticated page shell uses a red (`#ff0000`) canvas background. This is a presentation-only change and does not affect API responses.
