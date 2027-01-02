@@ -8,7 +8,11 @@
   --line: #e5e8f1;
   --side: 226px;
   --soft: #f6f7fb;
+  --overview-bg: #ff0000;
   --shadow: 0 4px 16px #1b275406;
+}
+body[data-page="overview"] {
+  background: var(--overview-bg);
 }
 body {
   margin: 0;
