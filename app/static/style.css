@@ -8,6 +8,7 @@
   --line: #e5e8f1;
   --side: 226px;
   --soft: #f6f7fb;
+  --main-bg: #ff0000;
   --shadow: 0 4px 16px #1b275406;
 }
 body {
@@ -20,6 +21,9 @@ body {
     "Segoe UI",
     sans-serif;
   overflow-wrap: anywhere;
+}
+body[data-page="overview"] {
+  background: var(--main-bg);
 }
 h1,
 h2,

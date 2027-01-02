@@ -23,3 +23,7 @@ No active local blockers. The private database requires the workspace helper aft
 16 Pytest tests passed, including throttling, cross-session logout, error sanitization, repeat intervals and search. One upstream Flask-Login warning concerns deprecated datetime.utcnow usage. Both Chrome suites passed. tests/sample.cjs recreated the 20 sample titles with relative dates and a neutral extra task on task_manager_test_db. tests/browser.cjs covered drag, mobile calendar, forms and 14 routes at three widths. The development workspace retained 21 records including one archived item. Ruff and Alembic drift checks passed.
 
 Fixed a reproducible HTTP 400 on spaces-only searches in app/services/tasks.py. In app/static/ui.js the dashboard prioritizes open overdue items and links to full lists. Bulk actions recover from a now-empty last page. app/static/advanced.js refreshes notifications after board moves. Replaced charts and sortable lanes release their resources. Updated tests/test_app.py, API.md and OPERATIONS.md. Restarted the local development server. Physical devices, cross-browser compatibility and load tests remain outside this run.
+
+## Overview background colour
+
+app/static/style.css adds a `--main-bg` variable (#ff0000) and applies it to `body[data-page="overview"]`, so only the Overview dashboard has a red background. Other workspace pages, auth and error pages keep the light `--soft` background. No API or database changes. Ruff, Pytest, the Alembic check and browser verification were not run because this checkout has no venv or local database setup.
