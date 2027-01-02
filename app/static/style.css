@@ -8,6 +8,7 @@
   --line: #e5e8f1;
   --side: 226px;
   --soft: #f6f7fb;
+  --page-bg: #ff0000;
   --shadow: 0 4px 16px #1b275406;
 }
 body {
@@ -20,6 +21,10 @@ body {
     "Segoe UI",
     sans-serif;
   overflow-wrap: anywhere;
+}
+/* Main workspace shell (base.html) uses the page background. */
+body[data-page] {
+  background: var(--page-bg);
 }
 h1,
 h2,
