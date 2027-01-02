@@ -23,3 +23,9 @@ No active local blockers. The private database requires the workspace helper aft
 16 Pytest tests passed, including throttling, cross-session logout, error sanitization, repeat intervals and search. One upstream Flask-Login warning concerns deprecated datetime.utcnow usage. Both Chrome suites passed. tests/sample.cjs recreated the 20 sample titles with relative dates and a neutral extra task on task_manager_test_db. tests/browser.cjs covered drag, mobile calendar, forms and 14 routes at three widths. The development workspace retained 21 records including one archived item. Ruff and Alembic drift checks passed.
 
 Fixed a reproducible HTTP 400 on spaces-only searches in app/services/tasks.py. In app/static/ui.js the dashboard prioritizes open overdue items and links to full lists. Bulk actions recover from a now-empty last page. app/static/advanced.js refreshes notifications after board moves. Replaced charts and sortable lanes release their resources. Updated tests/test_app.py, API.md and OPERATIONS.md. Restarted the local development server. Physical devices, cross-browser compatibility and load tests remain outside this run.
+
+## Overview background colour
+
+The Overview page (the main dashboard) now uses a red page background. app/static/style.css adds the `--overview-bg` variable (#ff0000), scoped through `body[data-page="overview"]`. Other pages keep the light `--soft` background. The hero, cards, sidebar and header keep their own light surfaces. No API, model or migration changes, so docs/API.md is unchanged.
+
+Checks not run in this workspace: there was no venv and the system Python has no project dependencies, so ruff, pytest, `flask db check` and the Chrome suites were not executed. Limitation: dark ink text (#1d2542) placed directly on pure red reaches about 3.8:1 contrast, which is below WCAG AA for body text. Adjust `--overview-bg` if text directly on the page background fails review.
