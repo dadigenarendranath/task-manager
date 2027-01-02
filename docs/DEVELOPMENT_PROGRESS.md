@@ -16,6 +16,8 @@ README.md, AGENTS.md, docs/DESIGN.md, GUIDE.md, API.md, OPERATIONS.md, PORTFOLIO
 
 Final checks passed with Python 3.12.2 and MySQL 26.7.0. Both schemas migrated to 28013a318f24. Eleven Pytest tests passed after the CSRF change. Ruff lint and formatting, pip check, Gunicorn configuration and Alembic drift checks passed. Headless Chrome verified 14 authenticated routes at three widths, real drag-and-drop, authentication, task and subtask edits, category and tag creation, reminder acknowledgement and calendar date creation. The development URL redirected to login with HTTP 200 and task_manager_db had zero tasks. The temporary browser-test server was stopped.
 
+Workspace shell body background set to red in `app/static/style.css` for the requested main-page styling check; revert before release if retaining the light theme.
+
 No active local blockers. The private database requires the workspace helper after a reboot. Production deployment and GitHub publishing were not performed. The optional interactive seed command, rate limits under load, concurrent completion stress, Safari and physical devices remain unverified. No background worker exists. Next recommended work is staging verification, shared rate limit storage and load testing. Retain test fixtures unless removal is explicitly authorized.
 
 ## Sample workspace regression pass
