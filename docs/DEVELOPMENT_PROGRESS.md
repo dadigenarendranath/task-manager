@@ -23,3 +23,11 @@ No active local blockers. The private database requires the workspace helper aft
 16 Pytest tests passed, including throttling, cross-session logout, error sanitization, repeat intervals and search. One upstream Flask-Login warning concerns deprecated datetime.utcnow usage. Both Chrome suites passed. tests/sample.cjs recreated the 20 sample titles with relative dates and a neutral extra task on task_manager_test_db. tests/browser.cjs covered drag, mobile calendar, forms and 14 routes at three widths. The development workspace retained 21 records including one archived item. Ruff and Alembic drift checks passed.
 
 Fixed a reproducible HTTP 400 on spaces-only searches in app/services/tasks.py. In app/static/ui.js the dashboard prioritizes open overdue items and links to full lists. Bulk actions recover from a now-empty last page. app/static/advanced.js refreshes notifications after board moves. Replaced charts and sortable lanes release their resources. Updated tests/test_app.py, API.md and OPERATIONS.md. Restarted the local development server. Physical devices, cross-browser compatibility and load tests remain outside this run.
+
+## Main page background color update
+
+Added `--main-bg: red;` in `app/static/style.css` and applied `background: var(--main-bg);` to `body[data-page="overview"]` so the main Overview page background is red while keeping panel cards, navigation, header, and other pages in the light theme. No API endpoints or behavior changed, so `docs/API.md` did not require updates.
+
+Note: `.agent/AI_RULES.md` was not present in this repository; changes followed `AGENTS.md`.
+
+Checks and limitations: `venv`, `.env`, `.mysql`, `ruff`, `pytest`, and `flask` are not present in this checkout (system Python is 3.9.6), so `ruff format`, `ruff check`, `pytest -q`, `flask --app run db check`, and live browser verification could not be run here.
