@@ -55,4 +55,4 @@ Successful reads and edits return 200. Creates return 201. Deletes return 204 ex
 
 Whitespace-only q values act like an empty search. Leading and trailing spaces are ignored. For view=today with sort=deadline, open tasks come before completed tasks, with earlier deadlines first in each group.
 
-The red background on `/overview` is a CSS-only change. API requests and responses are unchanged.
+The pure red (`#ff0000`) background on `/overview` is a CSS-only change. API requests and responses are unchanged.

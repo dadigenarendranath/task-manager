@@ -27,3 +27,5 @@ Fixed a reproducible HTTP 400 on spaces-only searches in app/services/tasks.py. 
 ## Overview background
 
 The default Overview page uses light red (#ff6666). Ruff passed. An isolated Chrome check confirmed the Overview and Tasks background colors. Missing local SECRET_KEY and DB_PASSWORD configuration blocked pytest, the migration check and full browser testing.
+
+Overview now uses pure red (`#ff0000`). Ruff passed. An isolated Chrome check confirmed pure red on Overview and unchanged `#f6f7fb` on Tasks. Missing `SECRET_KEY` blocked pytest, the migration check and browser server startup.
